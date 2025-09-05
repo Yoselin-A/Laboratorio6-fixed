@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi Blog - CRUD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Mi Blog — CRUD</h1>
+    <div class="right">
+      <input id="txtBuscar" type="search" placeholder="Buscar por título o contenido…" />
+      <button id="btnBuscar" class="btn">Buscar</button>
+      <button id="btnRefrescar" class="btn ghost">Refrescar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Crear artículo</h2>
+      <form id="formCrear" autocomplete="off">
+        <div class="grid">
+          <label>
+            <span>Título</span>
+            <input id="titulo" name="titulo" required />
+          </label>
+          <label>
+            <span>Imagen (opcional)</span>
+            <input id="fileCrear" name="file0" type="file" accept=".png,.jpg,.jpeg,.gif,.webp" />
+          </label>
+        </div>
+        <label>
+          <span>Contenido</span>
+          <textarea id="contenido" name="contenido" rows="4" required></textarea>
+        </label>
+        <div class="actions">
+          <button class="btn primary" type="submit">Crear</button>
+          <span id="crearMsg" class="msg"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Artículos</h2>
+        <div>
+          <label class="inline">
+            Mostrar últimos:
+            <select id="selUltimos">
+              <option value="0">Todos</option>
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="lista" class="cards-grid"></div>
+      <div id="empty" class="empty hidden">No hay artículos.</div>
+    </section>
+  </main>
+
+  <!-- Modal editar (usa <dialog>) -->
+  <dialog id="dlgEditar">
+    <form method="dialog" id="formEditar">
+      <h3>Editar artículo</h3>
+      <input type="hidden" id="editId" />
+      <label>
+        <span>Título</span>
+        <input id="editTitulo" required />
+      </label>
+      <label>
+        <span>Contenido</span>
+        <textarea id="editContenido" rows="4" required></textarea>
+      </label>
+      <label>
+        <span>Actualizar imagen (opcional)</span>
+        <input id="fileEditar" type="file" accept=".png,.jpg,.jpeg,.gif,.webp" />
+      </label>
+      <menu>
+        <button value="cancel" class="btn ghost">Cancelar</button>
+        <button value="ok" class="btn primary">Guardar</button>
+      </menu>
+      <div id="editarMsg" class="msg"></div>
+    </form>
+  </dialog>
+
+  <template id="tplCard">
+    <article class="card item">
+      <img class="thumb" alt="imagen" />
+      <div class="content">
+        <h3 class="title"></h3>
+        <p class="text"></p>
+        <small class="date"></small>
+      </div>
+      <div class="item-actions">
+        <input type="file" class="file-inline" accept=".png,.jpg,.jpeg,.gif,.webp" />
+        <button class="btn ghost btn-inline-upload" title="Subir imagen">📷</button>
+        <button class="btn btn-edit">Editar</button>
+        <button class="btn danger btn-del">Eliminar</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

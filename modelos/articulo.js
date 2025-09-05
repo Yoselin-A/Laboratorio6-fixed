@@ -1,0 +1,23 @@
+const { Schema, model } = require("mongoose");
+
+const ArticuloSchema = Schema({
+  titulo: {
+    type: String,
+    required: true,
+    trim: true
+  },
+  contenido: {
+    type: String,
+    required: true
+  },
+  fecha: {
+    type: Date,
+    default: Date.now
+  },
+  imgUrl: {
+    type: String,
+    default: "default.png"
+  }
+});
+
+module.exports = model("Articulo", ArticuloSchema, "articulos");
